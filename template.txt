@@ -1,0 +1,31 @@
+@SOCK { "host": "127.0.0.1", "port": 10001 }
+# @SOCK の後に接続先サーバーのホスト名とポート番号を指定可能。
+# マクロファイルと同じフォルダにあるconfig.jsonを編集することで
+# この記述は省略可能。
+
+# ";"の連結に対応。
+# 接続サーバーが非対応であってもマクロで分割するため使用可能
+*IDN?;*OPC?;*ESR?;*STB?
+
+# @PLACEHOLDER(置換対象文字, 置換後文字)　・・・　プレースホルダーの定義。
+# 以下の例だと、この行以降の<m>は1に置き換えて送信される。
+@PLACEHOLDER(<m>, 1)
+@PLACEHOLDER(<d>, 1)
+
+# @BLANK　・・・　出力結果に改行を入れる
+@BLANK
+MEAS<m>:VOLT<d> 0.3452
+MEAS<m>:VOLT<d>?
+
+@PLACEHOLDER(<m>, 5)
+@PLACEHOLDER(<d>, 2)
+MEAS<m>:VOLT<d> 0.3452
+MEAS<m>:VOLT<d>?
+MEAS:CURR?
+MEAS:POW?
+MEAS:TEMP?
+
+CONF:VOLT:DC
+MEAS:VOLT?
+*CLS
+SYST:ERR?
