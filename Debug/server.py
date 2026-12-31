@@ -4,6 +4,7 @@ import socket
 
 DEBUG_HOST = "127.0.0.1"
 DEBUG_PORT = 10001
+TERMINATOR = "\n"
 
 def process_scpi(command):
     command = command.strip().upper()
@@ -72,8 +73,8 @@ def main():
                     buffer += data
 
                     # SCPIコマンドは改行区切りで処理
-                    while b"\n" in buffer:
-                        raw_command, buffer = buffer.split(b"\n", 1)
+                    while TERMINATOR.encode("utf-8") in buffer:
+                        raw_command, buffer = buffer.split(TERMINATOR.encode("utf-8"), 1)
                         command = raw_command.decode("utf-8").strip()
 
                         if not command:
@@ -84,7 +85,7 @@ def main():
                         response = process_scpi(command)
 
                         if response is not None:
-                            conn.sendall((response + "\n").encode("utf-8"))
+                            conn.sendall((response + TERMINATOR).encode("utf-8"))
                             print("SCPI <<", response, flush=True)
 
 

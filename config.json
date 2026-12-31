@@ -6,5 +6,6 @@
     "timeout": 2,
     "response_buffer_size": 1024
   },
+  "terminator": "LF",
   "placeholder": {}
 }

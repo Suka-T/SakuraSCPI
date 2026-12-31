@@ -26,6 +26,12 @@ def proc():
         "socket": SocketConnectionModel,
     }.get(cfg.get("connection", "socket"))
 
+    _terminator = {
+        "LF": "\n",
+        "CR": "\r",
+        "CRLF": "\r\n",
+    }.get(cfg.get("terminator", "LF"))
+
     root = tk.Tk()
     root.withdraw()
 
@@ -57,15 +63,20 @@ def proc():
             for scpi_parser in create_scpi_parsers(line):
                 if scpi_parser.is_valid() == False:
                     continue
-                send_comm = scpi_parser.get_command()
+                send_comm = scpi_parser.get_command(terminator=_terminator)
                 comm.send(send_comm.encode("utf-8"))
                 _log("<< " + send_comm.rstrip("\n\r"))
     
                 # 送信後にサーバーからの応答を受信
                 if scpi_parser.is_query():
-                    response = comm.receive()
-                    if response:
-                        _log(">> " + response.rstrip("\n\r"))
+                    # ターミネーターが検出されるまで受信する
+                    # 受信ループ
+                    while True:
+                        response = comm.receive()
+                        if response:
+                            _log(">> " + response.rstrip("\n\r"))
+                        if response.endswith(_terminator):
+                            break
 
     print("================================================================")
     print("Lines:", len(lines))

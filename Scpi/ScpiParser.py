@@ -25,9 +25,9 @@ class ScpiParser:
             return self.phases[0].strip().endswith('?')
         return False
 
-    def get_command(self):
+    def get_command(self, terminator="\n"):
         # Phaseを結合して元のコマンドを返す
-        return ' '.join(self.phases).rstrip("\n\r") + "\n"
+        return ' '.join(self.phases).rstrip("\n\r") + terminator
 
 # 文字列を解析して複数のScpiParserオブジェクトを返す関数
 # ";"で区切られたコマンドを解析する
